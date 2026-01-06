@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Aplikasi Kasir</title>
+
+  <style>
+
+    body {
+
+      font-family: Arial, sans-serif;
+
+      background: #f2f2f2;
+
+      padding: 20px;
+
+    }
+
+    .kasir {
+
+      max-width: 600px;
+
+      margin: auto;
+
+      background: #fff;
+
+      padding: 20px;
+
+      border-radius: 8px;
+
+    }
+
+    input, button {
+
+      width: 100%;
+
+      padding: 8px;
+
+      margin: 5px 0;
+
+    }
+
+    table {
+
+      width: 100%;
+
+      border-collapse: collapse;
+
+      margin-top: 10px;
+
+    }
+
+    table, th, td {
+
+      border: 1px solid #ccc;
+
+    }
+
+    th, td {
+
+      padding: 8px;
+
+      text-align: center;
+
+    }
+
+    button {
+
+      background: green;
+
+      color: white;
+
+      border: none;
+
+      cursor: pointer;
+
+    }
+
+    .hapus {
+
+      background: red;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+
+
+<div class="kasir">
+
+  <h2>Aplikasi Kasir</h2>
+
+
+
+  <input type="text" id="nama" placeholder="Nama Barang">
+
+  <input type="number" id="harga" placeholder="Harga">
+
+  <input type="number" id="jumlah" placeholder="Jumlah">
+
+  <button onclick="tambah()">Tambah</button>
+
+
+
+  <table>
+
+    <thead>
+
+      <tr>
+
+        <th>barang</th>
+
+        <th>Harga</th>
+
+        <th>Jumlah</th>
+
+        <th>Subtotal</th>
+
+        <th>Aksi</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody id="list"></tbody>
+
+  </table>
+
+
+
+  <h3 id="total">Total: Rp 0</h3>
+
+</div>
+
+
+
+<script>
+
+  let total = 0;
+
+
+
+  function rupiah(angka) {
+
+    return 'Rp ' + angka.toLocaleString('id-ID');
+
+  }
+
+
+
+  function tambah() {
+
+    let nama = document.getElementById('nama').value;
+
+    let harga = parseInt(document.getElementById('harga').value);
+
+    let jumlah = parseInt(document.getElementById('jumlah').value);
+
+
+
+    if (!nama || !harga || !jumlah) {
+
+      alert('Lengkapi data!');
+
+      return;
+
+    }
+
+
+
+    let subtotal = harga * jumlah;
+
+    total += subtotal;
+
+
+
+    let row = `
+
+      <tr>
+
+        <td>${nama}</td>
+
+        <td>${rupiah(harga)}</td>
+
+        <td>${jumlah}</td>
+
+        <td>${rupiah(subtotal)}</td>
+
+        <td><button class="hapus" onclick="hapus(this, ${subtotal})">Hapus</button></td>
+
+      </tr>
+
+    `;
+
+
+
+    document.getElementById('list').innerHTML += row;
+
+    document.getElementById('total').innerText = 'Total: ' + rupiah(total);
+
+
+
+    document.getElementById('nama').value = '';
+
+    document.getElementById('harga').value = '';
+
+    document.getElementById('jumlah').value = '';
+
+  }
+
+
+
+  function hapus(btn, subtotal) {
+
+    total -= subtotal;
+
+    btn.parentElement.parentElement.remove();
+
+    document.getElementById('total').innerText = 'Total: ' + rupiah(total);
+
+  }
+
+</script>
+
+
+
+</body>
+
+</html>
+
